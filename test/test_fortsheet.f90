@@ -13,6 +13,7 @@ program test_fortsheet
     call check_csv()
     call check_formulas()
     call check_recalculation()
+    call check_criteria()
     call check_libreoffice()
     print '(a, i0, a, i0, a)', "fortsheet: ", checks, " checks, ", failures, " failures"
     if (failures > 0) error stop 1
@@ -146,6 +147,16 @@ contains
         v = sheet_value(fb%sheets(fs), r, c)
         call check(v%kind == V_ERROR .and. v%text == code, what // ": " // to_text(v))
     end subroutine err
+
+    subroutine check_criteria()
+        !! Criteria as COUNTIF and filters take them.
+        call check(criterion_meets(number_value(5d0), ">3") .and. .not. criterion_meets(number_value(2d0), ">3"), &
+            "a comparison with a number")
+        call check(criterion_meets(text_value("Apple"), "ap*") .and. .not. criterion_meets(text_value("pear"), "ap*"), &
+            "a text with a wildcard, without regard to case")
+        call check(criterion_meets(text_value("x"), "<>y") .and. criterion_meets(number_value(4d0), "4"), &
+            "unequal texts, an equal number")
+    end subroutine check_criteria
 
     subroutine check_recalculation()
         !! After an edit the cells depending on it, and theirs, change; a

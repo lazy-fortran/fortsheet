@@ -11,7 +11,7 @@ module fortsheet_calc
     implicit none
     private
 
-    public :: book_calculate, book_set, book_set_text, cell_evaluate, formula_value
+    public :: book_calculate, book_set, book_set_text, cell_evaluate, formula_value, criterion_meets
 
     ! states of a formula cell while a calculation runs
     integer, parameter :: CLEAN = 0, DIRTY = 1, BUSY = 2
@@ -1242,6 +1242,15 @@ contains
         m = m + 1
         out(m) = val
     end subroutine push_real
+
+    logical function criterion_meets(c, criterion)
+        !! Whether value c meets a criterion as COUNTIF and filters take
+        !! it: a number or a text, which may start with =, <>, <, >, <= or
+        !! >=, texts compared without regard to case, with * and ?.
+        type(value_t), intent(in) :: c
+        character(*), intent(in) :: criterion
+        criterion_meets = meets(c, text_value(criterion))
+    end function criterion_meets
 
     logical function meets(c, crit)
         !! Whether value c meets a criterion of COUNTIF and SUMIF: a value

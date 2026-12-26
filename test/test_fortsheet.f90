@@ -196,8 +196,9 @@ contains
         integer :: s, l, k, ios, u, n
         integer :: exitstat
         double precision :: mine, theirs
-        call execute_command_line("command -v soffice > /dev/null 2>&1", exitstat=exitstat)
-        if (exitstat /= 0) then
+        ! gfortran takes the 127 of a shell without soffice for a command that did not run.
+        call execute_command_line("command -v soffice > /dev/null 2>&1", exitstat=exitstat, cmdstat=ios)
+        if (exitstat /= 0 .or. ios /= 0) then
             print '(a)', "LibreOffice comparison skipped: no soffice"
             return
         end if

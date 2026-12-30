@@ -1,7 +1,7 @@
 # fortsheet delivery plan
 
 fortsheet depends on [fortstd](https://github.com/lazy-fortran/fortstd),
-[fortooxml](https://github.com/lazy-fortran/fortooxml) and
+fortooxml and
 [fortnum](https://github.com/lazy-fortran/fortnum). Its operations are reachable
 through the Fortran API, the C interface, the `fortoffice` command and MCP
 tools with the names and arguments of
